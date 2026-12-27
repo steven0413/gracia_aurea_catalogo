@@ -96,10 +96,11 @@ const cat = document.getElementById("catalogo");
 const nav = document.getElementById("filtros");
 
 function enlace(pieza){
-  const foto = "https://steven0413.github.io/gracia_aurea_catalogo/p/" + pieza.f + ".html";
+  const foto = "https://steven0413.github.io/gracia_aurea_catalogo/p/" + pieza.f + ".html?v=3";
   const texto = encodeURIComponent("Hola Gracia Áurea, me interesa la " + pieza.n + ". ¿Está disponible?\n" + foto);
   return "https://wa.me/" + WHATSAPP + "?text=" + texto;
 }
+
 
 const vista = document.getElementById("vista");
 const orden = document.getElementById("orden");
