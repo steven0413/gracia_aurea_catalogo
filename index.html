@@ -96,7 +96,8 @@ const cat = document.getElementById("catalogo");
 const nav = document.getElementById("filtros");
 
 function enlace(pieza){
-  const texto = encodeURIComponent("Hola Gracia Áurea, me interesa la " + pieza.n + ". ¿Está disponible?");
+  const foto = "https://steven0413.github.io/gracia_aurea_catalogo/p/" + pieza.f + ".html";
+  const texto = encodeURIComponent("Hola Gracia Áurea, me interesa la " + pieza.n + ". ¿Está disponible?\n" + foto);
   return "https://wa.me/" + WHATSAPP + "?text=" + texto;
 }
 
