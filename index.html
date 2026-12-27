@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gracia Áurea Joyería · Catálogo</title>
+<meta name="description" content="Joyas en oro laminado para agradecer y regalar. Envíos en Colombia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--marfil:#FAF6F0;--oro:#B8965A;--espresso:#2C241E;--arena:#E6DDD0;--salvia:#8B9482}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--marfil);color:var(--espresso);font:300 15px/1.6 Montserrat,system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.2}
+.barra{background:var(--espresso);color:var(--marfil);text-align:center;font-size:12px;letter-spacing:.08em;padding:8px 12px}
+header{text-align:center;padding:20px 16px 12px}
+#logo{display:block;width:min(420px,88vw);height:auto;max-height:260px;object-fit:contain;margin:0 auto 8px}
+header h1{font-size:clamp(30px,6vw,44px);letter-spacing:.04em}
+header p{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:20px;color:#6d5a37}
+.menu{position:sticky;top:0;z-index:5;background:var(--marfil);border-bottom:1px solid var(--arena);padding:12px 16px;margin-bottom:24px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.orden{max-width:1120px;margin:0 auto 16px;padding:0 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px}
+.orden select{font:400 13px Montserrat,sans-serif;background:#fff;border:1px solid var(--arena);border-radius:4px;padding:8px;color:var(--espresso)}
+nav button{font:400 13px Montserrat,sans-serif;background:none;border:1px solid var(--oro);color:var(--espresso);padding:9px 18px;border-radius:30px;cursor:pointer}
+nav button[aria-pressed="true"]{background:var(--espresso);border-color:var(--espresso);color:var(--marfil)}
+main{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;max-width:1120px;margin:0 auto;padding:0 20px 56px}
+@media(max-width:900px){main{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 12px 40px}}
+article{background:#fff;border:1px solid var(--arena);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.foto{position:relative;overflow:hidden;aspect-ratio:4/5;width:100%;border:0;background:var(--arena);color:#6d5a37;font:italic 500 18px "Cormorant Garamond",Georgia,serif;cursor:zoom-in}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.foto:hover img{transform:scale(1.08)}
+.info{padding:14px 12px;display:flex;flex-direction:column;gap:6px;flex:1;text-align:center}
+.info h3{font-size:clamp(18px,4.5vw,23px)}
+.material{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#4f5847;font-weight:400}
+.info p,dialog p{font-weight:400;font-size:14px}
+.info .precio,dialog .precio{font-weight:500;font-size:17px;margin-top:auto}
+.btn{display:block;background:var(--espresso);color:var(--marfil);text-decoration:none;text-align:center;padding:12px 8px;border-radius:4px;font-weight:400;font-size:14px}
+.btn:hover{background:#4a3d33}
+dialog{margin:auto;width:min(520px,94vw);max-height:94vh;border:0;border-radius:8px;background:#fff;color:var(--espresso);text-align:center}
+dialog::backdrop{background:rgba(44,36,30,.75)}
+dialog img{display:block;width:100%;max-height:62vh;object-fit:contain;background:var(--arena)}
+dialog .info{gap:8px}
+.cerrar{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:var(--marfil);font-size:22px;cursor:pointer}
+section{background:var(--arena);text-align:center;padding:44px 20px}
+section h2{font-size:32px;margin-bottom:10px}
+section p{max-width:560px;margin:0 auto 8px}
+footer{text-align:center;padding:28px 20px;font-size:13px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="barra">ENVÍOS A TODA COLOMBIA · PIDE POR WHATSAPP</div>
+<header>
+  <img id="logo" src="img/logotipo.JPEG" alt="Logo de Gracia Áurea" onerror="this.remove()">
+  <h1>Gracia Áurea</h1>
+  <p>Joyería con propósito · Cada pieza, un motivo para agradecer</p>
+</header>
+<div class="menu"><nav id="filtros" aria-label="Categorías y colecciones"></nav></div>
+<div class="orden">
+  <span id="total" aria-live="polite"></span>
+  <label>Ordenar <select id="orden">
+    <option value="destacados">Destacados</option>
+    <option value="menor">Precio: menor a mayor</option>
+    <option value="mayor">Precio: mayor a menor</option>
+  </select></label>
+</div>
+<main id="catalogo"></main>
+<dialog id="vista" aria-label="Vista rápida"></dialog>
+<section>
+  <h2>Cómo pedir</h2>
+  <p>Elige tu pieza y escríbenos por WhatsApp. Te confirmamos disponibilidad, medidas y valor del envío antes de pagar.</p>
+  <p>Envíos a toda Colombia. El envío se cobra aparte.</p>
+</section>
+<footer>
+  <p>Gracia Áurea Joyería · Medellín, Colombia</p>
+  <p><a href="https://www.instagram.com/gracia_aurea_co/" rel="noopener">@gracia_aurea_co</a></p>
+  <p>Precios en pesos colombianos, sujetos a disponibilidad. Las fotos son de referencia e incluyen solo la pieza descrita.</p>
+</footer>
+<script>
+const WHATSAPP = "573016095554";
+
+const PIEZAS = [
+ {n:"Pulsera Balín",       f:"pulsera-balin",     c:["Regalos"],               p:88000,  d:"Cada esfera, un motivo para agradecer."},
+ {n:"Pulsera Singapur",    f:"pulsera-singapur",  c:["Uso diario"],            p:112000, d:"Un brillo suave que acompaña tus manos en lo cotidiano.", m:"18 cm"},
+ {n:"Cadena Centro Diamante", f:"centro-diamante", c:["Regalos","Capas"],      p:157000, d:"Un punto de luz cerca del corazón.", m:"43 cm"},
+ {n:"Cadena Escalera Plana Mini", f:"escalera-plana", c:["Uso diario"],        p:168000, d:"Paso a paso también se llega."},
+ {n:"Cadena Serpiente Delgada", f:"serpiente-delgada", c:["Uso diario","Capas"], p:208000, d:"Lisa, ligera y en calma."},
+ {n:"Cadena Singapur",     f:"cadena-singapur",   c:["Capas"],                 p:208000, desde:true, d:"Luz en movimiento, como la gratitud cuando se comparte."},
+ {n:"Cadena Fox Tail",     f:"fox-tail",          c:["Uso diario"],            p:176000, desde:true, d:"Firmeza serena para tus días."},
+ {n:"Cadena Mini Óvalos",  f:"mini-ovalos",       c:["Regalos"],               p:200000, d:"Destellos discretos para recordar tu propósito."}
+];
+
+const pesos = v => "$" + v.toLocaleString("es-CO");
+const cat = document.getElementById("catalogo");
+const nav = document.getElementById("filtros");
+
+function enlace(pieza){
+  const texto = encodeURIComponent("Hola Gracia Áurea, me interesa la " + pieza.n + ". ¿Está disponible?");
+  return "https://wa.me/" + WHATSAPP + "?text=" + texto;
+}
+
+const vista = document.getElementById("vista");
+const orden = document.getElementById("orden");
+let activo = "Todo";
+
+const material = x => "Oro laminado" + (x.m ? " · " + x.m : "");
+const precio = x => (x.desde ? "Desde " : "") + pesos(x.p);
+const boton = x => `<a class="btn" href="${enlace(x)}" target="_blank" rel="noopener">Pedir por WhatsApp</a>`;
+
+function visible(x){
+  if (activo === "Todo") return true;
+  if (activo === "Cadenas") return x.n.startsWith("Cadena");
+  if (activo === "Pulseras") return x.n.startsWith("Pulsera");
+  return x.c.includes(activo);
+}
+
+function pintar(filtro){
+  activo = filtro;
+  const lista = PIEZAS.filter(visible);
+  if (orden.value !== "destacados") lista.sort((a, b) => orden.value === "menor" ? a.p - b.p : b.p - a.p);
+  cat.innerHTML = lista.map(x => `
+    <article>
+      <button class="foto" data-f="${x.f}" aria-label="Ampliar ${x.n}"><img src="img/${x.f}.jpg" alt="${x.n}" loading="lazy" onerror="this.parentNode.textContent='Foto próximamente'"></button>
+      <div class="info">
+        <h3>${x.n}</h3>
+        <span class="material">${material(x)}</span>
+        <p>${x.d}</p>
+        <p class="precio">${precio(x)}</p>
+        ${boton(x)}
+      </div>
+    </article>`).join("");
+  document.getElementById("total").textContent = lista.length + " piezas";
+  [...nav.children].forEach(b => b.setAttribute("aria-pressed", b.textContent === filtro));
+}
+
+cat.addEventListener("click", e => {
+  const foto = e.target.closest(".foto");
+  if (!foto) return;
+  const x = PIEZAS.find(p => p.f === foto.dataset.f);
+  vista.innerHTML = `
+    <button class="cerrar" aria-label="Cerrar">×</button>
+    <img src="img/${x.f}.jpg" alt="${x.n}">
+    <div class="info">
+      <h3>${x.n}</h3>
+      <span class="material">${material(x)}</span>
+      <p>${x.d}</p>
+      <p class="precio">${precio(x)}</p>
+      ${boton(x)}
+    </div>`;
+  vista.showModal();
+});
+vista.addEventListener("click", e => { if (e.target === vista || e.target.closest(".cerrar")) vista.close(); });
+orden.addEventListener("change", () => pintar(activo));
+
+["Todo","Cadenas","Pulseras","Regalos","Uso diario","Capas"].forEach(nombre => {
+  const b = document.createElement("button");
+  b.textContent = nombre;
+  b.onclick = () => pintar(nombre);
+  nav.appendChild(b);
+});
+pintar("Todo");
+</script>
+</body>
+</html>
