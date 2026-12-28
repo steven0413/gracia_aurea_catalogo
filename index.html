@@ -52,7 +52,7 @@ a{color:inherit}
 <body>
 <div class="barra">ENVÍOS A TODA COLOMBIA · PIDE POR WHATSAPP</div>
 <header>
-  <img id="logo" src="img/logotipo.JPEG" alt="Logo de Gracia Áurea" onerror="this.remove()">
+  <img id="logo" src="img/logotipo.jpeg" alt="Logo de Gracia Áurea" onerror="this.remove()">
   <h1>Gracia Áurea</h1>
   <p>Joyería con propósito · Cada pieza, un motivo para agradecer</p>
 </header>
@@ -96,7 +96,7 @@ const cat = document.getElementById("catalogo");
 const nav = document.getElementById("filtros");
 
 function enlace(pieza){
-  const foto = "https://steven0413.github.io/gracia_aurea_catalogo/p/" + pieza.f + ".html?v=3";
+  const foto = "https://gracia-aurea-catalogo.stevenrios-0413.workers.dev/p/" + pieza.f;
   const texto = encodeURIComponent("Hola Gracia Áurea, me interesa la " + pieza.n + ". ¿Está disponible?\n" + foto);
   return "https://wa.me/" + WHATSAPP + "?text=" + texto;
 }
